@@ -1,8 +1,9 @@
 const mongoose = require('mongoose')
  
-const mongoUrl = 'mongodb://localhost:27017/menu'
+const mongoUrl = 'mongodb://localhost:27017/people'
 
-mongoose.connect(mongoUrl,{})
+mongoose.connect(mongoUrl,{}
+)
 
 const db = mongoose.connection
 

@@ -2,7 +2,9 @@ const express = require('express')
 const router = express.Router()
 const menu = require('./../models/menu');
 const { findByIdAndUpdate, findByIdAndDelete } = require('moongose/models/user_model');
-router.get("/", async (req, res) => {
+const Generatetoken = require('../jwt')
+
+router.get("a", async (req, res) => {
   try {
     const dat = await menu.find();
 
@@ -14,13 +16,15 @@ router.get("/", async (req, res) => {
   }
 });
 
-router.post("/", async (req, res) => {
+router.post("/",async (req, res) => {
   try {
     const data = req.body;
     const newmenu = new menu(data);
 
     const response = await newmenu.save();
-
+    console.log()
+    const token = Generatetoken(response.id)
+    console.log('token')
     res.status(200).json(newmenu);
     console.log("data send");
   } catch (err) {
